@@ -1,0 +1,9 @@
+# Tool-generated, large or license-related
+tsdb_outdir/
+*.log
+*.log.*
+transcript*
+# Keep cell libraries out unless your lab allows sharing them
+*.tcelllib
+*.lib
+*.db

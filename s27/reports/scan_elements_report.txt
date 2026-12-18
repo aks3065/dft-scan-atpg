@@ -1,0 +1,6 @@
+=========================================================================
+name     type       length  si_so_clocks  state   is_non_scannable_reason
+-------  ---------  ------  ------------  ------  -----------------------
+/G7_reg  leaf_cell  1       +CK           usable  --                     
+/G6_reg  leaf_cell  1       +CK           usable  --                     
+/G5_reg  leaf_cell  1       +CK           usable  --                     

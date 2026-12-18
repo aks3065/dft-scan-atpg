@@ -1,0 +1,10 @@
+Scan mode 'int_mode' scan cells:
+-------------------------------------------------------------------------------------------------------
+CellNo  ChainName  GroupName  Pathname                          CellName  ScanOut  Clock  ClockPolarity
+-------------------------------------------------------------------------------------------------------
+-       chain      dummy      /ts_lockup_latchn_clkc1_intno2_i  DLL_X2             CK     (-)          
+0       chain      dummy      /G5_reg                           SDFF_X1   Q        CK     (+)          
+1       chain      dummy      /G6_reg                           SDFF_X1   Q        CK     (+)          
+2       chain      dummy      /G7_reg                           SDFF_X1   Q        CK     (+)          
+-------------------------------------------------------------------------------------------------------
+

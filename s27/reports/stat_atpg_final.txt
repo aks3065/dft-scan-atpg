@@ -1,0 +1,29 @@
+           Statistics Report           
+            Stuck-at Faults            
+---------------------------------------
+Fault Classes                #faults   
+                             (total)   
+-----------------------  --------------
+  FU (full)                    108     
+  ---------------------  --------------
+  DS (det_simulation)       70 (64.81%)
+  DI (det_implication)      38 (35.19%)
+---------------------------------------
+Fault Sub-classes                      
+  ---------------------                
+  DI (det_implication)                 
+    SCAN  (scan_path)       24 (22.22%)
+    SEN   (scan_enable)      4 ( 3.70%)
+    CLK   (clock)           10 ( 9.26%)
+---------------------------------------
+Coverage                               
+  ---------------------                
+  test_coverage                100.00% 
+  fault_coverage               100.00% 
+  atpg_effectiveness           100.00% 
+---------------------------------------
+#test_patterns                       9 
+#simulated_patterns                 10 
+CPU_time (secs)                   10.9 
+---------------------------------------
+
