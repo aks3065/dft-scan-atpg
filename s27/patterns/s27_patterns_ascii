@@ -1,0 +1,212 @@
+//
+//  Tessent Shell  2022.4
+//
+//  Design  = s27_scan.v
+//  Created = Fri Dec 18 14:50:50 IST 2026
+//
+//  Statistics:
+//      Test Coverage   =  100.00%
+//      Total Faults    =  108
+//          DS (det_simulation)    =  70
+//          DI (det_implication)   =  38
+//      Total            Patterns  =  9
+//
+//  Settings:
+//      Simulation Mode =  combinational, seq_depth = 0
+//      Fault Type      =  stuck
+//      Fault Mode      =  uncollapsed
+//      Pos_Det Credit  =  50%
+//      Z external      =  X
+//      Z internal      =  X
+//      wired_net       =  WIRE
+//
+//  Warnings:
+//      1 rule D5 fails (non-scan memory element)
+//
+//  Clock Information:
+//      /CK  off-state = 0  type = shift-MASTER  poflag = 0
+//
+
+ASCII_PATTERN_FILE_VERSION = 3;
+
+
+SETUP = 
+
+    declare input bus "PI" = "/CK", "/G0", "/G1", "/G2", "/G3",
+         "/SI_0", "/scan_en";
+
+    declare output bus "PO" = "/G17", "/SO_0";
+
+    clock "/CK" =
+        off_state   = 0;
+        pulse_width = 1;
+    end;
+
+    scan_group "grp1" =
+        scan_chain "chain" =
+            scan_in = "/SI_0";
+            scan_out = "/SO_0";
+            length = 3;
+        end;
+        procedure shift "grp1_load_shift" =
+            force_sci "chain" 0;
+            force "/CK" 1 20;
+            force "/CK" 0 30;
+            period 40;
+        end;
+        procedure shift "grp1_unload_shift" =
+            measure_sco "chain" 10;
+            force "/CK" 1 20;
+            force "/CK" 0 30;
+            period 40;
+        end;
+        procedure load "grp1_load" =
+            force "/CK" 0 0;
+            force "/scan_en" 1 0;
+            apply "grp1_load_shift" 3 40;
+        end;
+        procedure unload "grp1_unload" =
+            force "/CK" 0 0;
+            force "/scan_en" 1 0;
+            apply "grp1_unload_shift" 3 40;
+        end;
+    end;
+
+end;
+
+CHAIN_TEST =
+
+    pattern = 0;
+    apply "grp1_load" 0 =
+        chain "chain" = "010";
+    end;
+    force   "PI" "0XXXXXX" 1;
+    measure "PO" "XX" 2;
+    apply "grp1_unload" 3 =
+        chain "chain" = "010";
+    end;
+
+    pattern = 1;
+    apply "grp1_load" 0 =
+        chain "chain" = "101";
+    end;
+    force   "PI" "0XXXXXX" 1;
+    measure "PO" "XX" 2;
+    apply "grp1_unload" 3 =
+        chain "chain" = "101";
+    end;
+
+end;
+
+SCAN_TEST =
+
+    pattern = 0;
+    apply "grp1_load" 0 =
+        chain "chain" = "000";
+    end;
+    force   "PI" "0001000" 1;
+    measure "PO" "10" 2;
+    apply "grp1_unload" 3 =
+        chain "chain" = "000";
+    end;
+
+    pattern = 1;
+    apply "grp1_load" 0 =
+        chain "chain" = "110";
+    end;
+    force   "PI" "0001110" 1;
+    measure "PO" "11" 2;
+    pulse "/CK" 3;
+    apply "grp1_unload" 4 =
+        chain "chain" = "000";
+    end;
+
+    pattern = 2;
+    apply "grp1_load" 0 =
+        chain "chain" = "010";
+    end;
+    force   "PI" "0100000" 1;
+    measure "PO" "10" 2;
+    apply "grp1_unload" 3 =
+        chain "chain" = "010";
+    end;
+
+    pattern = 3;
+    apply "grp1_load" 0 =
+        chain "chain" = "011";
+    end;
+    force   "PI" "0001110" 1;
+    measure "PO" "00" 2;
+    apply "grp1_unload" 3 =
+        chain "chain" = "011";
+    end;
+
+    pattern = 4;
+    apply "grp1_load" 0 =
+        chain "chain" = "001";
+    end;
+    force   "PI" "0100110" 1;
+    measure "PO" "10" 2;
+    apply "grp1_unload" 3 =
+        chain "chain" = "001";
+    end;
+
+    pattern = 5;
+    apply "grp1_load" 0 =
+        chain "chain" = "000";
+    end;
+    force   "PI" "0110100" 1;
+    measure "PO" "10" 2;
+    pulse "/CK" 3;
+    apply "grp1_unload" 4 =
+        chain "chain" = "101";
+    end;
+
+    pattern = 6;
+    apply "grp1_load" 0 =
+        chain "chain" = "001";
+    end;
+    force   "PI" "0100000" 1;
+    measure "PO" "10" 2;
+    pulse "/CK" 3;
+    apply "grp1_unload" 4 =
+        chain "chain" = "101";
+    end;
+
+    pattern = 7;
+    apply "grp1_load" 0 =
+        chain "chain" = "000";
+    end;
+    force   "PI" "0100100" 1;
+    measure "PO" "00" 2;
+    pulse "/CK" 3;
+    apply "grp1_unload" 4 =
+        chain "chain" = "010";
+    end;
+
+    pattern = 8;
+    apply "grp1_load" 0 =
+        chain "chain" = "111";
+    end;
+    force   "PI" "0111010" 1;
+    measure "PO" "11" 2;
+    pulse "/CK" 3;
+    apply "grp1_unload" 4 =
+        chain "chain" = "100";
+    end;
+
+end;
+
+
+SCAN_CELLS = 
+
+    scan_group "grp1" =
+        scan_chain "chain" =
+            scan_cell =    0  MASTER  FFFF  "/G5_reg"  "mlc_inst27/mlc_dff"  "SI"  "Q";
+            scan_cell =    1  MASTER  FFFF  "/G6_reg"  "mlc_inst27/mlc_dff"  "SI"  "Q";
+            scan_cell =    2  MASTER  FFFF  "/G7_reg"  "mlc_inst27/mlc_dff"  "SI"  "Q";
+        end;
+    end;
+
+end;
+

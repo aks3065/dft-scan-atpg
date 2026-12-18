@@ -66,6 +66,14 @@ tessent_scan_setup int_mode
 | | |
 |---|---|
 | Top-level block with the new scan pins | ![](images/s27_top_level.png) |
-| Per-instance fault coverage (Instance Browser) | ![](images/s27_instance_coverage.png) |
+| Per-instance coverage before the fix (96.30%: G5, G6 and the latch below 100%) | ![](images/s27_instance_coverage_before_fix.png) |
+| Per-instance coverage after the fix (every cell 100%) | ![](images/s27_instance_coverage.png) |
 
-Note: the Instance Browser screenshot is from the 96.30% run, before the final fix.
+## 7. Generated patterns
+
+`patterns/s27_patterns_ascii` holds the final pattern set (Tessent ASCII format):
+
+- **CHAIN_TEST** (2 patterns): shift `010` and `101` through the chain and check they come out unchanged. This is what detects the DI-SCAN and DI-SEN faults.
+- **SCAN_TEST** (9 patterns): each one loads the chain, forces the primary inputs, measures the outputs, then (where needed) pulses `CK` once to capture and unloads the chain.
+- Simulation mode is `combinational, seq_depth = 0`, which confirms every pattern is a basic scan pattern.
+- Tessent reports one **D5** warning (non-scan memory element). That is the lockup latch, which is expected.

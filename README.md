@@ -54,8 +54,9 @@ Full write-up: [s27/NOTES.md](s27/NOTES.md)
 ```
 s27/
   scripts/   Scan_Script.do, ATPG_Script.do
-  setup/     s27_scan.dofile (+ .testproc)
-  netlist/   s27_syn.v, s27_scan.v
+  setup/     s27_scan.dofile, s27_scan.testproc, s27_scan_chain_order.def
+  netlist/   s27_syn.v (Synopsys DC), s27_scan.v (Tessent)
+  patterns/  s27_patterns_ascii (final 9-pattern set)
   reports/   scan reports, final ATPG statistics, debug_history/
   images/    Tessent Visualizer screenshots
   NOTES.md   concepts and debugging notes

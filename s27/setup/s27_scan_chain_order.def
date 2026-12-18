@@ -1,0 +1,26 @@
+#
+#    DESC: ScanDEF written by Tessent Shell on Fri Dec 18 12:10:31 IST 2026
+#
+
+VERSION 5.7 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN s27 ;
+UNITS DISTANCE MICRONS 1000 ;
+
+SCANCHAINS 1 ;
+
+- scan_segment_0
+  + START tessent_persistent_cell_buf_extsi3_i Z
+  + FLOATING 
+      G7_reg ( IN SI ) ( OUT Q )
+      G6_reg ( IN SI ) ( OUT Q )
+      G5_reg ( IN SI ) ( OUT Q )
+  + STOP ts_lockup_latchn_clkc1_intno2_i D
+  # Partition constraints - clock domain: CK(+); chain type: core; scan mode(s): int_mode
+  + PARTITION partition_1  MAXBITS 3 ;
+
+
+END SCANCHAINS 
+
+END DESIGN
