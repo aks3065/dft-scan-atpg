@@ -68,10 +68,12 @@ analyze_scan_chains
 insert_test_logic -write_in_tsdb on
 
 # Write ATPG setup files
-write_atpg_setup s27_scan -replace
+write_atpg_setup s27_scan
+#write_atpg_setup s27_scan -replace
 
 # Write SCANDEF file
-write_scan_order s27_scan_chain_order.def -replace
+write_scan_order s27_scan_chain_order.def
+#write_scan_order s27_scan_chain_order.def -replace
 
 # Generate reports
 report_scan_elements > "${REPORT_DIR}/scan_elements_report.txt"
@@ -79,7 +81,8 @@ report_scan_chains > "${REPORT_DIR}/scan_chains_report.txt"
 report_scan_cells > "${REPORT_DIR}/scan_cells_report.txt"
 report_scan_enable > "${REPORT_DIR}/scan_enable_report.txt"
 # Write final design
-write_design -output_file $OUTPUT_NETLIST_PATH -replace
+write_design -output_file $OUTPUT_NETLIST_PATH
+#write_design -output_file $OUTPUT_NETLIST_PATH -replace
 #set_system_mode setup
 
 #exit
